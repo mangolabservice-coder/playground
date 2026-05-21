@@ -1,0 +1,9 @@
+services:
+  dashboard:
+    build: .
+    image: attendance-tool-dashboard:latest
+    ports:
+      - "8080:80"
+    # Refresh data locally (python fetch_data.py) without rebuilding:
+    volumes:
+      - ./fluro_events.json:/usr/share/nginx/html/fluro_events.json:ro

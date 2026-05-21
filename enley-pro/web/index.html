@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EnLey PRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Marca EnLey — columna / expediente (líneas sobrias, acento oro) -->
+  <svg class="brand-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="enley-brand-mark-dark" viewBox="0 0 32 32">
+        <path fill="none" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round" d="M16 5v22M11 8h10M10 12h12M10 16h12M10 20h12M12 24h8" />
+        <path fill="none" stroke="#b8c5d4" stroke-width="1.6" stroke-linecap="round" d="M8 27h16" />
+      </symbol>
+      <symbol id="enley-brand-mark-light" viewBox="0 0 32 32">
+        <path fill="none" stroke="#b8860b" stroke-width="2.2" stroke-linecap="round" d="M16 5v22M11 8h10M10 12h12M10 16h12M10 20h12M12 24h8" />
+        <path fill="none" stroke="#1e3a5f" stroke-width="1.6" stroke-linecap="round" d="M8 27h16" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="loginGate" class="login-gate hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-describedby="loginLead">
+    <div class="login-gate-bg" aria-hidden="true"></div>
+    <div class="login-gate-inner">
+      <form id="loginForm" class="login-card" autocomplete="on">
+        <div class="login-brand-row">
+          <svg class="login-brand-mark" width="42" height="42" aria-hidden="true"><use href="#enley-brand-mark-dark"></use></svg>
+          <p class="login-product-wordmark">
+            <span class="login-word-cuadrao">EnLey</span> <span class="login-word-pro">PRO</span>
+          </p>
+          <p class="login-brand-tagline">Por asunto: documentación ordenada y bajo control.</p>
+        </div>
+        <div class="login-mangolab-logo-wrap" aria-hidden="true">
+          <img src="/assets/mangolab-logo.png" alt="" class="login-mangolab-logo" />
+        </div>
+        <h1 id="loginTitle" class="login-title">Inicia sesión</h1>
+        <p id="loginLead" class="login-lead">Credenciales configuradas en el servidor.</p>
+        <label class="login-field">
+          <span class="login-label">Usuario</span>
+          <input type="text" id="loginUser" name="username" class="login-input" autocomplete="username" required />
+        </label>
+        <label class="login-field">
+          <span class="login-label">Contraseña</span>
+          <input type="password" id="loginPass" name="password" class="login-input" autocomplete="current-password" required />
+        </label>
+        <p id="loginError" class="login-error hidden" role="alert"></p>
+        <button type="submit" class="login-submit">Entrar</button>
+      </form>
+      <p class="login-foot-note">
+        Sin pantalla de login si omite <code class="login-code">ENLEY_WEB_USER</code> / contraseña en <code class="login-code">.env</code>.
+      </p>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <header class="hub-global-header brand-shell">
+      <div class="brand-shell-accent" aria-hidden="true"></div>
+      <div class="brand-lockup">
+        <svg class="hub-brand-mark" width="38" height="38" aria-hidden="true"><use href="#enley-brand-mark-dark"></use></svg>
+        <div class="brand-product">
+          <span class="brand-product-name"><span>EnLey</span> <strong>PRO</strong></span>
+          <span class="brand-product-tagline">Por asunto: documentación ordenada y bajo control.</span>
+          <span class="brand-product-sub">Biblioteca por expediente · consultas con contexto · borradores DOCX</span>
+        </div>
+      </div>
+      <div class="hub-header-trail">
+        <div id="hubHeaderUser" class="hub-header-user hidden">
+          <div class="hub-user-avatar" id="hubUserAvatar" aria-hidden="true"></div>
+          <div class="hub-user-meta">
+            <span id="hubUserName" class="hub-user-name"></span>
+            <button type="button" id="btnLogout" class="hub-logout">Cerrar sesión</button>
+          </div>
+        </div>
+        <div class="hub-header-badges">
+          <div class="hub-hbadge hub-hbadge-lib">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            Expediente activo
+          </div>
+          <div class="hub-hbadge hub-hbadge-llm">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 10h12v4a6 6 0 01-12 0v-4z"/></svg>
+            Asistente sobre documentos
+          </div>
+          <div class="hub-hbadge hub-hbadge-report">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Borradores DOCX
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hub-body">
+      <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Cerrar menú"></button>
+
+      <aside class="sidebar brand-sidebar" id="sidebar" aria-label="Navegación principal">
+        <div class="sidebar-section sidebar-section-tight sidebar-brand-slot">
+          <div class="sidebar-brand-lockup">
+            <svg class="sidebar-brand-mark" width="28" height="28" aria-hidden="true"><use href="#enley-brand-mark-dark"></use></svg>
+          </div>
+          <div class="sidebar-label">Secciones</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="nav-item is-active" href="#overview" data-view="overview">
+            <span class="nav-ic" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg></span>
+            <span class="nav-txt">Resumen</span>
+          </a>
+          <a class="nav-item" href="#library" data-view="library">
+            <span class="nav-ic" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6.042a8.967 8.967 0 00-4.285 1.268l6.858 6.858a9 9 0 001.268-4.285 9 9 0 00-3.841-6.841zm2.857 12.818l-6.858-6.857a9 9 0 014.285-1.268 9 9 0 016.841 3.841 8.967 8.967 0 01-1.268 4.284z"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+            <span class="nav-txt">Biblioteca</span>
+          </a>
+          <a class="nav-item" href="#report" data-view="report">
+            <span class="nav-ic" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+            <span class="nav-txt">Informe DOCX</span>
+          </a>
+          <a class="nav-item" href="#admin" data-view="admin">
+            <span class="nav-ic" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>
+            <span class="nav-txt">Asuntos</span>
+          </a>
+          <a class="nav-item" href="#profile" data-view="profile">
+            <span class="nav-ic" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg></span>
+            <span class="nav-txt">Perfil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-meta">
+          <p class="sidebar-meta-title">Su instalación</p>
+          <p class="sidebar-meta-line">Bibliotecas por asunto o expediente · datos según su servidor y políticas</p>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="ml-credit">
+            <div class="ml-mangolab-logo-row">
+              <img src="/assets/mangolab-logo.png" alt="MangoLab AI &amp; Software + Hardware" class="ml-mangolab-logo-img" loading="lazy" />
+            </div>
+            <p class="ml-disclaimer-title">EnLey PRO</p>
+            <p class="ml-disclaimer-body">
+              Interfaz para firmas de abogados. Producto independiente; sin vínculo operativo salvo el que usted configure.
+            </p>
+            <details class="ml-legal-details">
+              <summary class="ml-disclaimer-link">Aviso legal · titularidad del software</summary>
+              <div class="ml-legal-body">
+                <p>
+                  Los derechos sobre el software corresponden al titular según la licencia aplicable en su organización.
+                  EnLey PRO no crea vínculos abogado–cliente ni sustituye el criterio profesional; revise todo contenido antes de producir efectos externos.
+                </p>
+                <p class="ml-legal-contact">
+                  Soporte y licencias: diríjase a quien administró esta instalación.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </aside>
+
+      <div class="app-main-col">
+        <header class="app-topbar">
+          <button type="button" class="icon-btn icon-btn-menu" id="btnSidebarToggle" aria-label="Abrir menú lateral">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          </button>
+
+          <span id="topbarSectionTitle" class="topbar-section-title">Resumen</span>
+
+          <div class="topbar-icons" role="toolbar" aria-label="Accesos rápidos">
+            <button type="button" class="icon-btn topbar-jump is-active" data-view="overview" title="Resumen">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </button>
+            <button type="button" class="icon-btn topbar-jump" data-view="library" title="Biblioteca">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6.042a8.967 8.967 0 00-4.285 1.268l6.858 6.858a9 9 0 001.268-4.285 9 9 0 00-3.841-6.841zm2.857 12.818l-6.858-6.857a9 9 0 014.285-1.268 9 9 0 016.841 3.841 8.967 8.967 0 01-1.268 4.284z"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </button>
+            <button type="button" class="icon-btn topbar-jump" data-view="report" title="Informe">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            </button>
+            <button type="button" class="icon-btn topbar-jump" data-view="admin" title="Asuntos">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+            <button type="button" class="icon-btn topbar-jump" data-view="profile" title="Perfil">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+            </button>
+            <span class="topbar-divider" aria-hidden="true"></span>
+            <button type="button" class="icon-btn" id="btnHealth" title="Estado del sistema">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="main-scroll" id="mainScroll" tabindex="-1">
+          <div class="view-stack">
+            <section class="app-view is-active" id="view-overview" data-view="overview" aria-labelledby="overview-heading">
+              <div class="view-inner">
+                <header class="hero-overview brand-hero hero-promo-card">
+                  <div class="hero-promo-topbar" aria-hidden="true"></div>
+                  <div class="hero-promo-inner">
+                    <div class="hero-promo-brand-row">
+                      <svg class="hero-promo-mark" width="40" height="40" aria-hidden="true"><use href="#enley-brand-mark-light"></use></svg>
+                      <p class="hero-product-wordmark">
+                        <span class="hero-word-cuadrao">EnLey</span> <span class="hero-word-pro">PRO</span>
+                      </p>
+                    </div>
+                    <p class="hero-eyebrow">Por asunto: documentación ordenada y bajo control.</p>
+                    <h1 id="overview-heading" class="hero-title">Cada expediente con su propia <span class="hero-title-accent">memoria.</span></h1>
+                    <p class="hero-lead">
+                      Diseñado para despachos con muchos mandantes y asuntos paralelos: un espacio cerrado por expediente o cliente corporativo — documentos del caso, contratos y piezas procesales — más el perfil de quien firma.
+                    </p>
+                    <ul class="hero-promo-features" aria-label="Capacidades destacadas">
+                      <li class="hero-promo-feat">
+                        <span class="hero-promo-feat-ic" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                        </span>
+                        <span class="hero-promo-feat-txt"><strong>Biblioteca por asunto</strong> Conversaciones y documentos sin cruzarse entre expedientes.</span>
+                      </li>
+                      <li class="hero-promo-feat">
+                        <span class="hero-promo-feat-ic" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 10h12v4a6 6 0 01-12 0v-4z"/></svg>
+                        </span>
+                        <span class="hero-promo-feat-txt"><strong>Asistente contextual</strong> Respuestas ancladas al expediente seleccionado.</span>
+                      </li>
+                      <li class="hero-promo-feat">
+                        <span class="hero-promo-feat-ic" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                        </span>
+                        <span class="hero-promo-feat-txt"><strong>Memoriales y memorandos DOCX</strong> Borradores para revisión, con flujo transparente por etapas.</span>
+                      </li>
+                      <li class="hero-promo-feat">
+                        <span class="hero-promo-feat-ic" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                        </span>
+                        <span class="hero-promo-feat-txt"><strong>Catálogo de informes (base contable opcional)</strong> Misma tubería que Cuadrao si su firma también cubre tributario; adaptable.</span>
+                      </li>
+                    </ul>
+                    <p class="hero-tagline-strip">Menos ruido en el archivo · más trazabilidad · más tiempo para la estrategia del caso.</p>
+                    <ul class="hero-quick-links">
+                      <li><a href="#admin" class="hero-link" data-view-link="admin">Asuntos y bibliotecas</a></li>
+                      <li><a href="#library" class="hero-link" data-view-link="library">Ir a biblioteca</a></li>
+                      <li><a href="#report" class="hero-link" data-view-link="report">Generar informe DOCX</a></li>
+                    </ul>
+                  </div>
+                </header>
+                <footer class="foot foot-app">
+                  <div class="foot-pro-strip">
+                    <span class="foot-pro-strip-ic" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    <p><strong>Herramienta operativa.</strong> EnLey PRO genera borradores; las firmas revisan antes de firma clientelar, radicaciones o comunicaciones formales.</p>
+                  </div>
+                  <p class="foot-mangolab">
+                    <img src="/assets/mangolab-logo.png" alt="" class="foot-mangolab-logo" loading="lazy" />
+                    <span>Cofre documental inteligente para firmas jurídicas.</span>
+                  </p>
+                </footer>
+              </div>
+            </section>
+
+            <section class="app-view" id="view-profile" data-view="profile" aria-labelledby="profile-heading" hidden>
+              <div class="view-inner">
+                <header class="view-page-head">
+                  <h1 id="profile-heading" class="view-page-title">Su perfil</h1>
+                  <p id="profilePageLead" class="view-page-lead">Datos de la firma y del responsable; solo en este navegador. Cada asunto tiene su biblioteca en la sección Asuntos.</p>
+                </header>
+                <div id="profileSummaryPane" class="profile-summary-pane hidden" aria-live="polite">
+                  <section class="panel panel-profile wide profile-summary-card" id="sec-profile-summary">
+                    <dl class="profile-summary-grid">
+                      <dt>Responsable</dt>
+                      <dd id="profSumName">—</dd>
+                      <dt>Empresa</dt>
+                      <dd id="profSumBusiness">—</dd>
+                      <dt>Firma jurídica</dt>
+                      <dd id="profSumFirm">—</dd>
+                      <dt>Rol</dt>
+                      <dd id="profSumRole">—</dd>
+                      <dt>Correo</dt>
+                      <dd id="profSumEmail">—</dd>
+                      <dt>Teléfono</dt>
+                      <dd id="profSumPhone">—</dd>
+                      <dt class="profile-summary-span">Notas</dt>
+                      <dd id="profSumNotes" class="profile-summary-span">—</dd>
+                    </dl>
+                    <div class="profile-actions profile-summary-actions">
+                      <button type="button" id="btnEditProfile" class="btn">Editar perfil</button>
+                      <button type="button" id="btnApplyProfileToReportSummary" class="btn ghost sm">Usar firma en informe DOCX</button>
+                    </div>
+                  </section>
+                </div>
+                <section class="panel panel-profile wide" id="sec-profile">
+                  <div id="profileEditPane" class="profile-edit-pane">
+                    <div class="profile-grid">
+                      <label class="lbl">
+                        <span class="lbl-cap">Nombre del responsable</span>
+                        <input type="text" id="profDisplayName" placeholder="Ej. Lic. María González Rivera" autocomplete="name" />
+                      </label>
+                      <label class="lbl">
+                        <span class="lbl-cap">Empresa o razón social</span>
+                        <input type="text" id="profBusiness" placeholder="Ej. González &amp; Asociados LLC" autocomplete="organization" />
+                      </label>
+                      <label class="lbl">
+                        <span class="lbl-cap">Nombre de la firma (opcional)</span>
+                        <input type="text" id="profFirmName" placeholder="Ej. González &amp; Torres LLC" autocomplete="organization" />
+                      </label>
+                      <label class="lbl">
+                        <span class="lbl-cap">Rol</span>
+                        <select id="profRole">
+                          <option value="">Seleccione…</option>
+                          <option value="owner">Socio / directivo</option>
+                          <option value="cpa">Abogado(a) — litigio o asesoría</option>
+                          <option value="staff">Personal jurídico / paralegal</option>
+                          <option value="admin">Administrador de oficina</option>
+                          <option value="other">Otro</option>
+                        </select>
+                      </label>
+                      <label class="lbl">
+                        <span class="lbl-cap">Correo (opcional)</span>
+                        <input type="email" id="profEmail" placeholder="contacto@empresa.com" autocomplete="email" />
+                      </label>
+                      <label class="lbl">
+                        <span class="lbl-cap">Teléfono (opcional)</span>
+                        <input type="tel" id="profPhone" placeholder="Ej. (787) 000-0000" autocomplete="tel" />
+                      </label>
+                      <label class="lbl profile-span-full">
+                        <span class="lbl-cap">Notas internas (opcional)</span>
+                        <textarea id="profNotes" rows="2" placeholder="Referencia interna, número de etiqueta…"></textarea>
+                      </label>
+                    </div>
+                    <div class="profile-actions">
+                      <button type="button" id="btnSaveProfile" class="btn">Guardar perfil</button>
+                      <button type="button" id="btnCancelProfileEdit" class="btn ghost hidden">Cancelar</button>
+                      <span id="profileSavedHint" class="profile-saved-hint hidden" role="status">Perfil guardado en este equipo.</span>
+                      <button type="button" id="btnApplyProfileToReport" class="btn ghost sm">Usar firma en informe DOCX</button>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section class="app-view" id="view-admin" data-view="admin" aria-labelledby="admin-heading" hidden>
+              <div class="view-inner">
+                <header class="view-page-head">
+                  <h1 id="admin-heading" class="view-page-title">Asuntos</h1>
+                  <p class="view-page-lead">Cada asunto o cliente corporativo tiene su biblioteca cerrada en el sistema: documentos del expediente y el asistente no se entremezclan con otros mandantes.</p>
+                </header>
+                <section class="panel" id="sec-workspace">
+                  <h2 class="library-section-title">Bibliotecas por asunto</h2>
+                  <p class="library-section-lead">Al crear un expediente se abre su biblioteca. Elija el asunto activo antes de cargar escritos o abrir consultas.</p>
+
+                  <h3 class="admin-subheading">Nuevo expediente / mandante</h3>
+                  <div class="row wrap admin-client-create-row">
+                    <label class="lbl admin-client-name-field">
+                      <span class="lbl-cap">Nombre legal o razón social</span>
+                      <input type="text" id="wsName" placeholder="Ej. Corporación X LLC o Juan Pérez" class="input-grow" />
+                    </label>
+                    <label class="lbl">
+                      <span class="lbl-cap">Tipo de parte o entidad</span>
+                      <select id="wsEntityType">
+                        <option value="">Sin clasificar</option>
+                        <option value="individual">Persona física</option>
+                        <option value="corporation">Corporación</option>
+                        <option value="other">Otro</option>
+                      </select>
+                    </label>
+                    <button type="button" id="btnEnsure" class="btn">Crear biblioteca</button>
+                  </div>
+
+                  <label class="lbl full">
+                    <span class="lbl-cap">Asunto activo</span>
+                    <select id="wsSlug"></select>
+                  </label>
+                  <p class="admin-client-hint">Subidas, archivo y chat usan la biblioteca del asunto seleccionado.</p>
+
+                  <div id="clientMetaPanel" class="client-meta-panel">
+                    <h3 class="admin-subheading">Datos del asunto seleccionado</h3>
+                    <p class="library-section-lead admin-meta-lead">Metadatos solo en este navegador (nombre en pantalla e informes).</p>
+                    <div class="admin-client-meta-grid">
+                      <label class="lbl profile-span-full">
+                        <span class="lbl-cap">Nombre para informes y listas</span>
+                        <input type="text" id="clientMetaDisplayName" placeholder="Puede coincidir con el nombre legal o usar una etiqueta interna" />
+                      </label>
+                      <label class="lbl">
+                        <span class="lbl-cap">Tipo de parte o entidad</span>
+                        <select id="clientMetaEntityType">
+                          <option value="">Sin clasificar</option>
+                          <option value="individual">Persona física</option>
+                          <option value="corporation">Corporación</option>
+                          <option value="other">Otro</option>
+                        </select>
+                      </label>
+                      <label class="lbl profile-span-full">
+                        <span class="lbl-cap">Notas internas (opcional)</span>
+                        <textarea id="clientMetaNotes" rows="2" placeholder="Número interno de expediente, contacto principal…"></textarea>
+                      </label>
+                    </div>
+                    <button type="button" id="btnSaveClientMeta" class="btn ghost sm">Guardar datos del asunto</button>
+                  </div>
+
+                  <button type="button" id="btnRefreshWs" class="btn ghost sm">Actualizar lista de bibliotecas</button>
+                  <pre id="healthOut" class="out collapse-empty" aria-live="polite"></pre>
+                </section>
+                <section class="panel admin-api-panel" id="sec-api-secret" aria-labelledby="admin-api-heading">
+                  <h2 id="admin-api-heading" class="library-section-title">Secreto API (opcional)</h2>
+                  <p class="library-section-lead">Si el servidor exige el encabezado <code class="inline-code">X-Enley-Secret</code>, indíquelo aquí. Solo se usa en este navegador.</p>
+                  <label class="lbl lbl-secret admin-lbl-secret-full">
+                    <span class="lbl-cap">Valor del secreto</span>
+                    <input type="password" id="apiSecret" placeholder="X-Enley-Secret si su servidor lo exige" autocomplete="off" />
+                  </label>
+                </section>
+              </div>
+            </section>
+
+            <section class="app-view" id="view-library" data-view="library" aria-labelledby="library-heading" hidden>
+              <div class="view-inner">
+                <header class="view-page-head">
+                  <h1 id="library-heading" class="view-page-title">Biblioteca</h1>
+                  <p id="library-lead" class="view-page-lead">Cargue documentos y pregunte al asistente sobre el asunto activo; a la derecha verá los archivos ya disponibles en esa biblioteca.</p>
+                </header>
+                <p id="activeClientBanner" class="active-client-banner is-placeholder" role="status"></p>
+
+                <div class="library-layout">
+                  <div class="library-main">
+                    <div class="library-split">
+                <section class="panel panel-upload wide" id="sec-docs">
+                  <h2 class="library-section-title">Documentos</h2>
+                  <p class="library-section-lead">PDF, CSV y otros formatos habituales en despacho. Seguimiento por archivo.</p>
+                  <div class="upload-layout">
+                    <div class="upload-drop-column">
+                      <label class="drop drop-horizontal" id="dropZone">
+                        <input type="file" id="fileInput" multiple />
+                        <span class="drop-inner drop-inner-horizontal">
+                          <span class="drop-icon drop-icon-inline" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0l4 4m-4-4L8 8"/><rect x="4" y="14" width="16" height="6" rx="1"/></svg>
+                          </span>
+                          <span class="drop-copy">
+                            <span class="drop-title">Soltar aquí o elegir archivos</span>
+                            <span class="drop-sub">Selección múltiple · el estado aparece al lado</span>
+                          </span>
+                        </span>
+                      </label>
+                      <ul class="upload-quick-hints">
+                        <li>Elija el <strong>asunto activo</strong> en <strong>Asuntos</strong> antes de subir.</li>
+                        <li>Puede cambiar de sección mientras el servidor procesa el ingreso en segundo plano.</li>
+                      </ul>
+                    </div>
+
+                    <div class="upload-activity-column">
+                      <div id="uploadIdlePane" class="upload-idle-pane">
+                        <p class="upload-idle-title">Actividad de ingreso</p>
+                        <p class="upload-idle-text">Cuando elija archivos, aquí verá las etapas y el detalle por archivo.</p>
+                      </div>
+
+                      <div id="uploadProgressWrap" class="upload-progress-wrap hidden" aria-live="polite" aria-busy="false">
+                        <div class="upload-activity-head">
+                          <h3 class="upload-activity-title">Seguimiento de ingreso</h3>
+                          <p id="uploadActivityCaption" class="upload-activity-caption"></p>
+                        </div>
+                        <ol class="upload-pipeline upload-pipeline-compact" id="uploadPipeline" aria-label="Etapas del ingreso documental">
+                          <li class="upload-pipeline-step" data-stage="receive">
+                            <span class="pip-n" aria-hidden="true">1</span>
+                            <span class="pip-text"><strong>Recepción</strong><small>Copia en EnLey</small></span>
+                          </li>
+                          <li class="upload-pipeline-step" data-stage="process">
+                            <span class="pip-n" aria-hidden="true">2</span>
+                            <span class="pip-text"><strong>Procesamiento</strong><small>Incorporación a biblioteca</small></span>
+                          </li>
+                          <li class="upload-pipeline-step" data-stage="library">
+                            <span class="pip-n" aria-hidden="true">3</span>
+                            <span class="pip-text"><strong>Listo en biblioteca</strong><small>Disponible para consultas</small></span>
+                          </li>
+                        </ol>
+                        <div id="uploadProgressTrack" class="progress-track progress-track-upload" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso del lote">
+                          <div id="uploadProgressFill" class="progress-fill"></div>
+                          <div id="uploadProgressIndeterminate" class="progress-indeterminate hidden"></div>
+                        </div>
+                        <p id="uploadProgressMeta" class="upload-progress-meta"></p>
+                        <ul id="uploadJobList" class="upload-job-list upload-job-list-compact"></ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="uploadToast" class="toast hidden" role="status"></div>
+
+                  <details class="tech-detail">
+                    <summary>Detalle técnico (JSON)</summary>
+                    <pre id="uploadOut" class="out"></pre>
+                  </details>
+                </section>
+
+                <section class="panel wide" id="sec-chat">
+                  <h2 class="library-section-title">Asistente</h2>
+                  <p class="library-section-lead">
+                    Por defecto se prioriza el modo <strong>consulta sobre documentos</strong>: las respuestas se apoyan primero en la biblioteca del asunto antes que en conocimiento general.
+                    Si las respuestas son pobres, confirme con quien administra el sistema que los PDF tienen <strong>texto seleccionable</strong> (no solo imagen escaneada) y que la política de búsqueda en documentos está bien configurada.
+                  </p>
+                  <div class="chat-toolbar">
+                    <label class="lbl chat-mode-lbl">
+                      <span class="lbl-cap">Modo</span>
+                      <select id="chatModePref" aria-describedby="chatModeHelp">
+                        <option value="">Documentos primero (recomendado)</option>
+                        <option value="query">Solo documentos</option>
+                        <option value="chat">Documentos + conocimiento general</option>
+                        <option value="automatic">Automático</option>
+                      </select>
+                    </label>
+                    <button type="button" id="btnChatReset" class="btn ghost sm">Nueva conversación</button>
+                    <p id="chatModeHelp" class="chat-mode-help">
+                      «Documentos primero» usa consulta sobre la biblioteca y muestra <strong>pasajes citados de sus archivos</strong> desplegables en cada respuesta. Si el asistente insiste en errores previos, pulse «Nueva conversación» (el historial también depende de la sesión en el servidor).
+                    </p>
+                  </div>
+                  <div class="chat" id="chatBox"></div>
+                  <div class="row chat-input">
+                    <textarea id="chatMsg" rows="2" placeholder="Ej. Resume las cláusulas de indemnidad del contrato cargado…"></textarea>
+                    <button type="button" id="btnChat" class="btn">Enviar</button>
+                  </div>
+                </section>
+                    </div>
+                  </div>
+
+                  <aside class="library-docs-sidebar" aria-label="Archivos en la biblioteca del asunto">
+                    <section class="panel workspace-docs-panel" id="sec-workspace-docs">
+                      <div class="workspace-docs-head">
+                        <div class="workspace-docs-head-text">
+                          <h2 class="library-section-title">Archivos en biblioteca</h2>
+                          <p class="library-section-lead library-docs-sidebar-lead">
+                            Biblioteca del <strong>asunto activo</strong> (véase <strong>Asuntos</strong>). Lista de piezas ya indexadas para ese expediente o mandante.
+                          </p>
+                        </div>
+                        <button type="button" id="btnRefreshDocs" class="btn ghost sm workspace-docs-refresh">Actualizar</button>
+                      </div>
+                      <p id="workspaceDocStatus" class="workspace-doc-status" role="status" aria-live="polite"></p>
+                      <p id="workspaceDocEmpty" class="workspace-doc-empty hidden">Sin documentos o sin asunto seleccionado.</p>
+                      <ul id="workspaceDocList" class="workspace-doc-list" aria-label="Documentos del asunto"></ul>
+                    </section>
+                  </aside>
+                </div>
+              </div>
+            </section>
+
+            <section class="app-view" id="view-report" data-view="report" aria-labelledby="report-heading" hidden>
+              <div class="view-inner">
+                <header class="view-page-head">
+                  <h1 id="report-heading" class="view-page-title">Informe Word (DOCX)</h1>
+                  <p class="view-page-lead">Borrador profesional para revisión; el catálogo incluye tipos tributarios opcionales (heredados del stack Cuadrao) cuando su práctica coincida.</p>
+                </header>
+                <section class="panel wide" id="sec-report">
+                  <div class="row wrap report-grid">
+                    <label class="lbl">
+                      <span class="lbl-cap">Parte / referencia del informe</span>
+                      <input type="text" id="repEmpresa" placeholder="Nombre legal, expediente o razón social" aria-describedby="repEmpresaHint" />
+                      <span id="repEmpresaHint" class="field-hint">Por defecto: asunto activo; si lo borra, puede usar la firma o la empresa del perfil.</span>
+                    </label>
+                    <label class="lbl">
+                      <span class="lbl-cap">Período</span>
+                      <input type="text" id="repPeriod" placeholder="Ej. Enero–Marzo 2026" />
+                    </label>
+                    <label class="lbl">
+                      <span class="lbl-cap">Tipo de informe</span>
+                      <select id="repType"></select>
+                    </label>
+                    <button type="button" id="btnReport" class="btn accent">
+                      <span class="btn-label">Descargar DOCX</span>
+                    </button>
+                  </div>
+                  <div
+                    id="reportProgress"
+                    class="report-progress hidden"
+                    role="status"
+                    aria-live="polite"
+                    aria-busy="false"
+                  >
+                    <div
+                      id="reportProgressTrack"
+                      class="progress-track progress-track-sm report-progress-track"
+                      role="progressbar"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="0"
+                      aria-label="Progreso de generación del informe"
+                    >
+                      <div id="reportProgressFill" class="progress-fill progress-fill-pulse"></div>
+                    </div>
+                    <div class="report-progress-body">
+                      <p id="reportProgressPhase" class="report-progress-phase">Preparando solicitud…</p>
+                      <p id="reportProgressElapsed" class="report-progress-elapsed">00:00</p>
+                      <p id="reportProgressDetail" class="report-progress-detail hidden" aria-live="polite"></p>
+                    </div>
+                  </div>
+                  <pre id="reportOut" class="out collapse-empty"></pre>
+                </section>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

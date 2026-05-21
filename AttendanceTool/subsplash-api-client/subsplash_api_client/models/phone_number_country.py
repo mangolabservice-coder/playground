@@ -1,0 +1,70 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+T = TypeVar("T", bound="PhoneNumberCountry")
+
+
+@_attrs_define
+class PhoneNumberCountry:
+    """Country information for a phone number.
+
+    Attributes:
+        calling_code (str): The international calling code with plus sign (e.g., "+1", "+44"). Example: +1.
+        region_code (str): The ISO 3166-1 alpha-2 country code (e.g., "US", "CA"). Example: US.
+    """
+
+    calling_code: str
+    region_code: str
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        calling_code = self.calling_code
+
+        region_code = self.region_code
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "calling_code": calling_code,
+                "region_code": region_code,
+            }
+        )
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        calling_code = d.pop("calling_code")
+
+        region_code = d.pop("region_code")
+
+        phone_number_country = cls(
+            calling_code=calling_code,
+            region_code=region_code,
+        )
+
+        phone_number_country.additional_properties = d
+        return phone_number_country
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

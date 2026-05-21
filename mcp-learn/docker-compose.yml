@@ -1,0 +1,123 @@
+services:
+  ollama-primary:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_primary_data:/root/.ollama
+      - ./llm/ollama-bootstrap.sh:/bootstrap.sh:ro
+    # Avoid host :11434 — desktop Ollama uses it. MCP uses Docker DNS (:11434 inside network).
+    ports:
+      - "${OLLAMA_PRIMARY_PUBLISH_PORT:-21434}:11434"
+    environment:
+      OLLAMA_MODEL: ${OLLAMA_PRIMARY_MODEL:-llama3.2:1b}
+    entrypoint: ["/bin/sh", "/bootstrap.sh"]
+    healthcheck:
+      test: ["CMD-SHELL", "ollama show \"$$OLLAMA_MODEL\" >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 600s
+
+  ollama-secondary:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    depends_on:
+      ollama-primary:
+        condition: service_healthy
+    volumes:
+      - ollama_secondary_data:/root/.ollama
+      - ./llm/ollama-bootstrap.sh:/bootstrap.sh:ro
+    ports:
+      - "${OLLAMA_SECONDARY_PUBLISH_PORT:-21435}:11434"
+    environment:
+      OLLAMA_MODEL: ${OLLAMA_SECONDARY_MODEL:-qwen2.5:0.5b}
+    entrypoint: ["/bin/sh", "/bootstrap.sh"]
+    healthcheck:
+      test: ["CMD-SHELL", "ollama show \"$$OLLAMA_MODEL\" >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 600s
+
+  ollama-tertiary:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    depends_on:
+      ollama-secondary:
+        condition: service_healthy
+    volumes:
+      - ollama_tertiary_data:/root/.ollama
+      - ./llm/ollama-bootstrap.sh:/bootstrap.sh:ro
+    ports:
+      - "${OLLAMA_TERTIARY_PUBLISH_PORT:-21436}:11434"
+    environment:
+      OLLAMA_MODEL: ${OLLAMA_TERTIARY_MODEL:-tinyllama}
+    entrypoint: ["/bin/sh", "/bootstrap.sh"]
+    healthcheck:
+      test: ["CMD-SHELL", "ollama show \"$$OLLAMA_MODEL\" >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 600s
+
+  mcp-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    volumes:
+      - ./artifacts:/artifacts
+    ports:
+      # Cambie el primer número si el puerto local está ocupado (host:contenedor).
+      - "8766:8765"
+    environment:
+      FASTMCP_HOST: "0.0.0.0"
+      FASTMCP_PORT: "8765"
+      ARTIFACTS_DIR: ${ARTIFACTS_DIR:-/artifacts}
+      OLLAMA_PRIMARY_URL: ${OLLAMA_PRIMARY_URL:-http://ollama-primary:11434}
+      OLLAMA_SECONDARY_URL: ${OLLAMA_SECONDARY_URL:-http://ollama-secondary:11434}
+      OLLAMA_TERTIARY_URL: ${OLLAMA_TERTIARY_URL:-http://ollama-tertiary:11434}
+      OLLAMA_PRIMARY_MODEL: ${OLLAMA_PRIMARY_MODEL:-llama3.2:1b}
+      OLLAMA_SECONDARY_MODEL: ${OLLAMA_SECONDARY_MODEL:-qwen2.5:0.5b}
+      OLLAMA_TERTIARY_MODEL: ${OLLAMA_TERTIARY_MODEL:-tinyllama}
+      INTEGRATION_WEBHOOK_URL: ${INTEGRATION_WEBHOOK_URL:-}
+    depends_on:
+      ollama-primary:
+        condition: service_healthy
+      ollama-secondary:
+        condition: service_healthy
+      ollama-tertiary:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import socket; s=socket.create_connection(('127.0.0.1',8765),2); s.close()\"",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    depends_on:
+      mcp-server:
+        condition: service_healthy
+    environment:
+      MCP_SERVER_URL: ${MCP_SERVER_URL:-http://mcp-server:8765}
+      # dual_llm | debate | math | product (draft → polish → save_deliverable)
+      AGENT_MODE: ${AGENT_MODE:-dual_llm}
+      USER_PROMPT: ${USER_PROMPT:-}
+      PRODUCT_SLUG: ${PRODUCT_SLUG:-}
+      SKIP_EXTERNAL_TOOLS: ${SKIP_EXTERNAL_TOOLS:-}
+      DEMO_TASK: ${DEMO_TASK:-Compute (19 + 23) * 2 using tools, then greet Ada.}
+      TOPIC: ${TOPIC:-}
+    stdin_open: true
+    tty: true
+
+volumes:
+  ollama_primary_data:
+  ollama_secondary_data:
+  ollama_tertiary_data:

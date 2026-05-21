@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# Environment files (keep .env.example, ignore real .env)
+.env
+!.env.example
+
+# LlamaIndex persisted indexes (large JSON files, reproducible via ingest.py)
+doc-agent/storage/
+multi-rag/storage/
+crewdspy-doc-agent/storage/
+
+# SQLite database (seeded by db_setup.py)
+multi-rag/data/knowledge.db
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Embedded git repositories (have their own .git — push them separately)
+cuadrao-pro/
+fritz-hub/
+
+# Large backup folder
+storage-backup/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log

@@ -1,0 +1,12 @@
+# Fluro credentials — never commit these
+.fluro_token
+browser_session/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# macOS
+.DS_Store

@@ -1,0 +1,16 @@
+# LLM & Orchestration
+langchain-core>=0.2.0
+langchain-openai>=0.1.0       # OpenAI provider
+langchain-ollama>=0.1.0       # Ollama provider
+langgraph>=0.2.0
+
+# Document indexing & retrieval (LlamaIndex)
+llama-index-core>=0.10.0
+llama-index-llms-openai>=0.1.0        # OpenAI LLM provider
+llama-index-embeddings-openai>=0.1.0  # OpenAI embeddings provider
+llama-index-llms-ollama>=0.1.0        # Ollama LLM provider
+llama-index-embeddings-ollama>=0.1.0  # Ollama embeddings provider
+
+# Utilities
+python-dotenv>=1.0.0
+rich>=13.0.0

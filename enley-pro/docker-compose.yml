@@ -1,0 +1,64 @@
+# Stack independiente para EnLey PRO:
+# - enley-pro: FastAPI + UI
+# - anythingllm: RAG / workspaces (API que consume EnLey)
+# - ollama: LLM + embeddings locales para AnythingLLM (stack autocontenido).
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: enley-pro-ollama
+    volumes:
+      - ./docker-data/ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+    # Linux + NVIDIA (opcional): descomenta para acelerar modelos locales
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  enley-pro:
+    build: .
+    container_name: enley-pro
+    ports:
+      - "8765:8765"
+    env_file:
+      - .env
+    environment:
+      # Dentro de la red Compose el servicio AnythingLLM resuelve por nombre.
+      ALLM_URL: http://anythingllm:3001
+    depends_on:
+      anythingllm:
+        condition: service_started
+    restart: unless-stopped
+
+  anythingllm:
+    image: mintplexlabs/anythingllm:latest
+    container_name: enley-pro-anythingllm
+    ports:
+      - "3001:3001"
+    cap_add:
+      - SYS_ADMIN
+    depends_on:
+      ollama:
+        condition: service_started
+    environment:
+      STORAGE_DIR: /app/server/storage
+      VECTOR_DB: lancedb
+      # Misma convención que docker/.env.example del proyecto AnythingLLM (Mintplex-Labs)
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_PATH: http://ollama:11434
+      OLLAMA_MODEL_PREF: ${OLLAMA_MODEL:-llama3.2}
+      OLLAMA_MODEL_TOKEN_LIMIT: ${OLLAMA_MODEL_TOKEN_LIMIT:-8192}
+      EMBEDDING_ENGINE: ollama
+      EMBEDDING_BASE_PATH: http://ollama:11434
+      EMBEDDING_MODEL_PREF: ${OLLAMA_EMBED_MODEL:-nomic-embed-text:latest}
+      EMBEDDING_MODEL_MAX_CHUNK_LENGTH: ${OLLAMA_EMBED_MAX_CHUNK:-8192}
+    volumes:
+      - ./docker-data/anythingllm/storage:/app/server/storage
+      - ./docker-data/anythingllm/server.env:/app/server/.env
+    restart: unless-stopped

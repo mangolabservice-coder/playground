@@ -1,0 +1,20 @@
+# Agent orchestration
+crewai>=0.80.0
+
+# Declarative prompt programming
+dspy-ai>=2.5.0
+
+# LLM providers (CrewAI uses these internally + LlamaIndex)
+langchain-ollama>=0.1.0
+langchain-openai>=0.1.0
+
+# Document indexing & retrieval
+llama-index-core>=0.10.0
+llama-index-llms-ollama>=0.1.0
+llama-index-embeddings-ollama>=0.1.0
+llama-index-llms-openai>=0.1.0
+llama-index-embeddings-openai>=0.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+rich>=13.0.0

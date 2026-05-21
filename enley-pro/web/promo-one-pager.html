@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EnLey PRO — One pager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:ital,wght@0,400;0,600;0,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --navy-deep: #0c1118;
+      --orange: #c9a227;
+      --steel: #8b99a8;
+      --paper: #ffffff;
+      --muted: #5c6470;
+      --text: #121820;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 11pt;
+      color: var(--text);
+      background: #e8ecf2;
+      line-height: 1.45;
+    }
+
+    /* Pantalla: vista tipo A4 */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 24px auto;
+      background: var(--paper);
+      box-shadow: 0 12px 48px rgba(20, 44, 66, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sheet-inner {
+      padding: 14mm 16mm 12mm;
+      display: flex;
+      flex-direction: column;
+      gap: 10mm;
+      min-height: 297mm;
+    }
+
+    .top-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--orange), var(--navy));
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12mm;
+      flex-shrink: 0;
+    }
+
+    .product-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 700;
+      font-size: 22pt;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .product-sub {
+      margin: 2px 0 0;
+      font-size: 10pt;
+      color: var(--muted);
+      max-width: 95mm;
+    }
+
+    .hero-tag {
+      text-align: right;
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 11mm;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .hero-copy h2 {
+      margin: 0 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 15pt;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .lead {
+      margin: 0 0 10px;
+      font-size: 10.5pt;
+      color: var(--text);
+    }
+
+    .bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 7px;
+      font-size: 10pt;
+      color: var(--text);
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--navy));
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(30, 61, 92, 0.18);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 118mm;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .photo-caption {
+      font-size: 8pt;
+      color: var(--muted);
+      padding: 0 4px;
+      line-height: 1.35;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8mm;
+      flex-shrink: 0;
+    }
+
+    .feat-card {
+      border: 1px solid #dce4ed;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fafbfd;
+    }
+
+    .feat-card img {
+      width: 100%;
+      height: 52mm;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feat-card .feat-body {
+      padding: 8px 10px 10px;
+    }
+
+    .feat-card h3 {
+      margin: 0 0 4px;
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .feat-card p {
+      margin: 0;
+      font-size: 8.5pt;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .footer-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8mm;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      border-radius: 10px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .footer-strip strong {
+      font-size: 11pt;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .footer-strip span {
+      font-size: 9pt;
+      opacity: 0.92;
+    }
+
+    .cta-note {
+      font-size: 8.5pt;
+      opacity: 0.85;
+      max-width: 85mm;
+      text-align: right;
+    }
+
+    .print-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy-deep);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    .print-hint:hover {
+      background: var(--navy);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        box-shadow: none;
+      }
+
+      .sheet-inner {
+        padding: 10mm 12mm;
+        min-height: auto;
+      }
+
+      .print-hint {
+        display: none !important;
+      }
+
+      .hero-photo {
+        height: 105mm;
+      }
+
+      .feat-card img {
+        height: 46mm;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="print-hint no-print" onclick="window.print()">Guardar PDF — Imprimir</button>
+
+  <article class="sheet page">
+    <div class="sheet-inner">
+      <div class="top-bar" aria-hidden="true"></div>
+
+      <header class="brand-row">
+        <div>
+          <p class="product-title">EnLey PRO</p>
+          <p class="product-sub">Biblioteca por asunto · consultas con contexto · borradores DOCX</p>
+        </div>
+        <div class="hero-tag">
+          Para firmas<br />de abogados
+        </div>
+      </header>
+
+      <section class="hero-main">
+        <div class="hero-copy">
+          <h2>Cada expediente ordenado. Nada se mezcla.</h2>
+          <p class="lead">
+            EnLey PRO ofrece <strong>un cofre documental por mandante o asunto</strong>: contratos, piezas procesales y trabajo interno quedan aislados del resto del despacho.
+            Cargue PDF y otros archivos, consulte con el <strong>contexto tomado del expediente activo</strong> y obtenga <strong>borradores Word</strong> listos para revisión profesional — el catálogo puede incluir plantillas tributarias (heredadas de Cuadrao PR) donde su práctica lo requiera.
+          </p>
+          <ul class="bullets">
+            <li><strong>Aislamiento por asunto:</strong> documentos y conversaciones del asistente permanecen en su workspace.</li>
+            <li><strong>Menos ruido operativo:</strong> respuestas ancladas al expediente seleccionado, no texto genérico sin sustento en el archivo.</li>
+            <li><strong>Informes DOCX con feedback:</strong> avance visible mientras el sistema arma el documento.</li>
+            <li><strong>Despacho real:</strong> acceso por cuenta para el equipo; cada salida es borrador hasta que un abogado la adopta.</li>
+          </ul>
+        </div>
+
+        <figure class="hero-visual">
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;w=1600&amp;q=85&amp;fit=crop"
+            alt="Escritorio con documentos legales"
+            width="800"
+            height="1000"
+            loading="eager"
+          />
+          <figcaption class="photo-caption">
+            Imagen: despacho revisando escritos — EnLey PRO ordena por asunto lo que hoy vive disperso entre carpetas y correos.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="features" aria-label="Capacidades principales">
+        <div class="feat-card">
+          <img
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;w=900&amp;q=85&amp;fit=crop"
+            alt="Panel de análisis y datos"
+            width="400"
+            height="260"
+            loading="lazy"
+          />
+          <div class="feat-body">
+            <h3>Biblioteca por asunto</h3>
+            <p>Subidas con seguimiento; lista clara del material ya indexado en cada expediente.</p>
+          </div>
+        </div>
+        <div class="feat-card">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;w=900&amp;q=85&amp;fit=crop"
+            alt="Colaboración en equipo"
+            width="400"
+            height="260"
+            loading="lazy"
+          />
+          <div class="feat-body">
+            <h3>Asistente en el archivo</h3>
+            <p>Preguntas acotadas a la biblioteca del asunto seleccionado en ese momento.</p>
+          </div>
+        </div>
+        <div class="feat-card">
+          <img
+            src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;w=900&amp;q=85&amp;fit=crop"
+            alt="Documentos y planificación"
+            width="400"
+            height="260"
+            loading="lazy"
+          />
+          <div class="feat-body">
+            <h3>Borradores Word</h3>
+            <p>Generación por etapas con pasos visibles hasta la descarga del DOCX.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-strip">
+        <div>
+          <strong>Su práctica, ordenada por expediente.</strong>
+          <span>Ideal cuando hay muchos mandantes en paralelo y no pueden compartir el mismo archivo.</span>
+        </div>
+        <p class="cta-note">
+          <strong>Siguiente paso:</strong> demo con un asunto de prueba en su propia instalación.<br />
+          EnLey PRO es herramienta interna; el profesional debe revisar antes de radicaciones, firmas cliente o comunicaciones formales.
+        </p>
+      </footer>
+    </div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "mcp-learn-demo": {
+      "command": "python",
+      "args": ["main.py"],
+      "cwd": "/ABSOLUTE/PATH/TO/mcp-learn/server",
+      "env": {
+        "MCP_TRANSPORT": "stdio",
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

@@ -1,0 +1,259 @@
+JORGE L. HERRERA
+Senior Computer Engineer · AI/ML Engineer · Research Scientist
+NASA USRP Alumni · Collins Aerospace · Arecibo Observatory · Purdue SURF Scholar
+
+CONTACT
+Location: Trujillo Alto, PR 00976
+Phone: 787-349-6418
+Email: jherrera3@gmail.com
+LinkedIn: linkedin.com/in/jorgeLherrera
+
+================================================================================
+EDUCATION
+================================================================================
+
+Stanford University
+  AI/ML Graduate Certification Program (In Progress)
+
+University of Puerto Rico, Mayaguez (UPRM)
+  B.S. Computer Engineering
+  #1 Engineering School in PR · Top 10% Engineering Schools in US
+
+Academia Menonita, Summit Hills, Guaynabo
+
+================================================================================
+CERTIFICATIONS
+================================================================================
+
+- Stanford University — Machine Learning Specialization
+- PMI Certified — Project Management Course
+- OSISoft — PI System Administration
+- OSISoft — Visualizing PI System Data
+- Emerson — DeltaV Operate / Batch
+
+================================================================================
+TECHNICAL SKILLS
+================================================================================
+
+AI & Machine Learning:
+  PyTorch · TensorFlow · Scikit-Learn · Hugging Face · LLM Fine-Tuning
+  RAG Pipelines · Agent Orchestration · LangChain · LlamaIndex
+  Prompt Engineering · A/B Testing
+  Exploring: LoRA · QLoRA · RLHF · LangGraph · CrewAI · DSPy
+  Model Context Protocol (MCP) · vLLM · LiteLLM
+
+Data Engineering:
+  Vector DB: Pinecone · Milvus · FAISS · pgvector · Weaviate · Embeddings
+  ETL/ELT · Pandas · Parquet · Kafka · SQL / NoSQL
+  Exploring: Qdrant · ChromaDB · Chunking · Hybrid Search
+  dbt · DuckDB · Airflow · Apache Iceberg
+
+Full-Stack & Backend:
+  Python · FastAPI · Flask · React · Node.js · JavaScript
+  MongoDB · MySQL · PHP · Java · HTML/CSS · Microservices · REST APIs
+
+MLOps & Infrastructure:
+  Docker · Kubernetes · CI/CD · GitHub Actions · Azure DevOps · GitLab · GitHub
+  MLflow · Model Registry
+  Exploring: Weights & Biases · Hugging Face Hub · Helm · Terraform
+  LangSmith · Langfuse · Evidently AI
+
+Programming Languages:
+  Java · TypeScript · PHP · Python · Visual Basic .NET · SQL · Bash/Shell
+
+Industrial Automation:
+  OSI PI Dev & Administration · OSI PI Validation (HIQ/SIQ/SOQ)
+  DeltaV · BMS Metasys (JCI) · CSV · IQ/OQ/PQ Protocols
+
+Project Management:
+  Agile / Scrum / Kanban · Earned Value Analysis
+  Sprint Planning · Backlog Grooming · Celoxis · Jira
+  Risk Mitigation · Forecasting
+
+================================================================================
+PROFILE
+================================================================================
+
+Team-oriented professional with a dynamic mix of interpersonal skills, business
+acumen and technical expertise. Strong background in scientific research and
+technology development. Self-starter, spontaneous, extremely creative; highly
+motivated about serving and inspiring others.
+
+================================================================================
+COMPETITIVE RESEARCH & INNOVATION
+================================================================================
+
+CHAMPIONS:
+  Collins GETC AI Hackathon 2025 · Industrial Process Optimization ML
+  Led development of a deployable ML prototype; recognized for technical
+  innovation and business value.
+
+WINNERS:
+  RTX Avionics Hackathon 2025 · Rogue-Part Detection AI
+  Contributed as part of an international team (India, Poland, PR) to solve a
+  critical rogue-part detection challenge; won the track.
+
+TOP 10:
+  Digital & AI Transformation Hackathon 2024 · AI-Powered ECAD Generator
+  Top 10 of 60+ global competitors for AI-driven ECAD model generation.
+
+Entrepreneurial Grand Prize — EVERTEC Business EnterPRize 2012
+  Transaction Tracker: hardware/mobile/web ecosystem for SMB tax compliance —
+  selected from 200+ submissions, awarded $25,000.
+
+================================================================================
+PROFESSIONAL EXPERIENCE
+================================================================================
+
+Senior Software Engineer · Collins Aerospace (Current)
+Enterprise aerospace & defense — Aguadilla, PR
+
+- Lead full-stack development and application lifecycle management for enterprise
+  web systems in a regulated aerospace environment.
+- Modernized CI/CD pipelines (Bamboo, GitLab, Docker) to accelerate release cadence.
+- Technical lead supporting the ECAD and MCAD systems administration team within
+  the Digital Technologies Development group — extending and maintaining legacy
+  automation code for Xpedition and other Siemens application domain tools.
+- Mentor junior engineers and guide cross-functional teams toward delivery excellence.
+- Served as Technical Lead for a multidisciplinary team spanning the US and India
+  on the MIS instance of the Atlassian ALM platform.
+- 2+ years of experience contributing to confidential Internal Research & Development
+  (IRAD) projects in aerospace and defense.
+
+Software Engineer · Yang Enterprises @ Arecibo Observatory (Apr 2018 – 2023)
+NSF Facility · UCF / Yang Enterprises / UAGM · Arecibo, PR
+
+- Key technical asset during AO management transition: implemented Celoxis (PM)
+  and Purchase Control (budget) enterprise systems.
+- Lead developer of Diesel Consumption Monitoring, Operators Log System, and
+  Proposals Management Tool v2.0.
+- Full-cycle developer (BA, design, frontend, backend, deployment) improving
+  observatory-wide workflows.
+- System Administrator for PM System; SME in Earned Value Analysis, Scheduling,
+  and Cost Management.
+
+Web Applications Developer · USRA @ Arecibo Observatory (Mar 2017 – Mar 2018)
+Universities Space Research Association · Arecibo, PR
+
+- Complete overhaul of AOWeb (Outreach & Scientific portals); content migration
+  to Drupal CMS.
+- Developed Proposal Management & Handling Tool.
+- Recipient of the Performance Award 2017.
+
+Industrial Automation & Validation · PACIV (Multiple Sites) (2013 – 2017)
+Amgen Manufacturing · AbbVie Jayuya · Lilly del Caribe · Amgen Rhode Island
+
+- IS Sr. BA & PI Administrator (Amgen AML): Cross-functional initiatives;
+  PI Administrator for AML4/11; totalizers for CIP/SIP cycles via Metasys BMS.
+- OSI PI Validation Engineer (AbbVie Jayuya): Full PI Data Historian validation
+  project; HIQ/SIQ/SOQ protocols, URFS/DS/DQ documents.
+- Validation Engineer (Lilly del Caribe): 1+ yr PR05 CSV sKPB batch testing;
+  DeltaV automation commissioning for Fermentation Pilot Plant.
+- OSI PI Developer (Amgen Rhode Island — Remote): Quantified CIP/SIP cycles on
+  bioreactors by detecting thermal events >100°C for 10+ min.
+
+================================================================================
+SCIENTIFIC RESEARCH & NASA INTERNSHIPS
+================================================================================
+
+Research Assistant · NASA Langley Research Center (Jan – Aug 2010)
+USRA / Undergraduate Student Research Program (USRP) · Hampton, VA
+
+- Proposed, designed, and built a Human-Readable Knowledge Base for NASA MATB-II
+  — enabling dynamic content, collective intelligence, and community collaboration.
+- Featured in NASA Researcher News (Aug 24, 2010) and UPRM Press (Jun 2010).
+
+Research Assistant · NASA Ames Research Center (May – Aug 2009)
+Psychophysiology Research Lab · Dr. Cowings & Dr. Toscano · Moffett Field, CA
+
+- Developed DADiSP post-processing scripts (SPLs) to reduce motion artifact
+  failures in analog physiological signals.
+- Designed MATB-II performance/workload tests; authored TEDP reports for Zero-G
+  aircraft experiments (NASA JSC RGO).
+- Served as subject trainer for a sleep deprivation study.
+
+SURF Scholar — Top 20 Research Poster Award · Purdue University (May – Aug 2007)
+HP Labs Collaboration · ECE Dept · Dr. Jan Allebach · West Lafayette, IN
+
+- Designed a Web-Based Knowledge Acquisition Tool focused on Color Management,
+  ICC Profiles, and PostScript drivers.
+- Supervised by Dr. Jan Allebach, Senior Editor — Journal of Imaging Science.
+
+Research Assistant · Dr. Fernando Vega Riveros, ECE Dept @ UPRM (Aug 2008 – May 2009)
+University of Puerto Rico, Mayaguez Campus
+
+- Researched Educational Modeling Languages (EMLs); designed a prototype
+  e-Learning Management System.
+
+================================================================================
+RESEARCH MENTORSHIP · ARECIBO OBSERVATORY REU PROGRAM
+================================================================================
+
+Mentored four REU students over four consecutive summers — each produced a novel
+software research contribution presented at national symposia.
+
+- 12-Meter Telescope Status Interface · Jorge Ortiz (Summer 2022)
+  MERN Stack POC displaying real-time telescope status, weather feeds, and live
+  camera data.
+
+- Big Data User Profiling · Gabriel Colón Sánchez (Summer 2020–2021)
+  React/MongoDB tool matching scientists to their historical AO research projects
+  (1997–2020) via custom researcher profiles.
+
+- Diesel Analytics & Cost Correlation · Fernando Hernández Millet (Summer 2019)
+  Web tool correlating generator diesel consumption to specific research projects.
+
+- Data Accessibility & Cataloging · Krystal Medina (Summer 2018)
+  Designed a quick-reference online catalog standardizing experimental records.
+  Presented at REU Symposium, Alexandria VA, Oct 2018.
+
+================================================================================
+RESEARCH INTERESTS
+================================================================================
+
+Currently engaged in independent study at the intersection of compound AI systems,
+LLM orchestration, and mission-critical retrieval architectures.
+
+Key references:
+- AMPLIFY — NASA/TM-20260000162 · NASA Ames Research Center (Jan 2026)
+- The Shift from Models to Compound AI Systems · BAIR / Zaharia, Khattab et al. 2024
+- DSPy: Compiling Declarative LM Calls into Self-Improving Pipelines · Stanford NLP · NeurIPS 2024
+- ALTO: An Efficient Network Orchestrator for Compound AI Systems · Stanford · EuroMLSys 2024
+- Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks · Lewis, Perez et al. · Meta AI / NeurIPS 2020
+- RAGOps: Operating and Managing RAG Pipelines · Production Lifecycle Framework 2025
+- ReAct: Synergizing Reasoning and Acting in Language Models · Princeton / Google · ICLR 2023
+- Survey of Agent Interoperability Protocols: MCP, A2A, ACP, ANP · 2025
+
+================================================================================
+ENTREPRENEURSHIP & COMMUNITY
+================================================================================
+
+MangóLab AI & Software + Hardware · Community Service Initiative (In Planning)
+- Developing a community service organization dedicated to AI/ML education and
+  innovation in Puerto Rico.
+
+Workshop Trainer · "De Aquí Para Marte" · PR Dept. of Education
+- Delivered engineering workshops based on NASA's Mars Exploration Educational
+  Package.
+
+PM Instructor · STARS Academy & REU Program @ Arecibo Observatory (2020–2022)
+- Taught Planning, Cost, Time, Scope, and Quality management.
+
+Project Manager & Co-Founder · ACI Media Development Team (2009)
+- Led an intercollegiate team delivering web, video, logo design, and advertising.
+
+Community Outreach Volunteer · Abba Pater Church · Arecibo, Puerto Rico (Ongoing)
+
+================================================================================
+REFERENCES
+================================================================================
+
+Eng. Francisco Cordova — Director, Arecibo Observatory | UCF
+Dr. Patricia Cowings — Sr. Research Psychologist | NASA Ames (Patricia.S.Cowings@nasa.gov)
+Dr. William Toscano — Sr. Researcher | NASA Ames (bill.toscano@nasa.gov)
+Yamira Santiago Espada — Computer Scientist | NASA Langley
+Dr. Hector Santos Villalobos — Research Mentor | Purdue University
+Dr. Ramon Lugo — Director, FL Space Institute | UCF (Fmr. Director, NASA Glenn)
+Jorge Borges — Senior Manager | Collins Aerospace
+Alexis Butler — Sr. Software Manager | Collins Aerospace
+Dr. Olga Figueroa — Director of Ops | UCF / Yang

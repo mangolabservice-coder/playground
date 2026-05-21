@@ -1,0 +1,44 @@
+services:
+
+  # ── Ollama — local LLM server ──────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: multi-rag-ollama
+    ports:
+      - "11435:11434"         # different host port from doc-agent (11434) to avoid conflict
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  # ── multi-rag agent ────────────────────────────────────────────────────────
+  multi-rag:
+    build: .
+    container_name: multi-rag-app
+    stdin_open: true
+    tty: true
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      LLM_PROVIDER:        ollama
+      OLLAMA_HOST:         http://ollama:11434
+      ROUTER_MODEL:        llama3.2:1b
+      ANSWER_MODEL:        llama3.2:3b
+      DOCS_EMBED_MODEL:    nomic-embed-text
+      DB_EMBED_MODEL:      nomic-embed-text
+    volumes:
+      # Docs: edit on host, container sees changes instantly
+      - ./docs:/app/docs
+      # SQLite database: persisted in project folder
+      - ./data:/app/data
+      # Both vector indexes: visible and inspectable in project folder
+      - ./storage:/app/storage
+
+volumes:
+  ollama-models:    # Ollama model weights — shared with doc-agent if using same network

@@ -1,0 +1,293 @@
+================================================================================
+MANGÓLAB AI — INTERNAL KNOWLEDGE BASE
+Company Wiki · Version 2.1 · Last Updated: May 2026
+================================================================================
+
+COMPANY OVERVIEW
+================================================================================
+
+MangóLab AI is a Puerto Rico-based AI research and software development
+organization focused on building compound AI systems, LLM-powered tools, and
+educational programs that bridge academia and industry for social impact.
+
+Founded by Jorge L. Herrera, MangóLab operates at the intersection of:
+  - Applied AI/ML research and engineering
+  - Community education and workforce development
+  - Open-source tooling for underserved technical communities
+
+Mission: "Democratize AI/ML expertise in Puerto Rico and beyond — one engineer,
+one community, one compound system at a time."
+
+Headquarters: Trujillo Alto, Puerto Rico
+Status: Active — community service initiative and R&D lab in planning phase
+Website: mangolab.ai (in development)
+
+================================================================================
+TEAM & ROLES
+================================================================================
+
+Jorge L. Herrera — Founder & Lead Engineer
+  Background: Senior Computer Engineer at Collins Aerospace; NASA USRP Alumni;
+  Arecibo Observatory research background; Purdue SURF Scholar.
+  Focus areas: Compound AI systems, LLM orchestration, RAG architectures,
+  MLOps, industrial automation, aerospace software engineering.
+
+Open Positions (planned):
+  - ML Research Engineer: Fine-tuning, evaluation, RLHF pipelines
+  - Full-Stack Engineer: React, FastAPI, cloud-native deployments
+  - Community Programs Coordinator: Workshop facilitation, curriculum design
+  - DevOps / MLOps Engineer: Docker, Kubernetes, CI/CD, experiment tracking
+
+================================================================================
+ACTIVE PROJECTS
+================================================================================
+
+PROJECT: AMPLIFY
+----------------
+Type: Research & Development
+Status: Active (collaboration with NASA Ames Research Center)
+Reference: NASA/TM-20260000162 (Jan 2026)
+
+Description: AMPLIFY is a compound AI system architecture designed for
+mission-critical retrieval and orchestration. It implements:
+  - Multi-model routing across specialized LLMs
+  - Modular RAG pipeline with VALOR evaluation layer
+  - Langfuse observability tracing
+  - DSPy-based declarative prompt optimization
+
+Key papers referenced:
+  - "The Shift from Models to Compound AI Systems" — BAIR / Zaharia et al. 2024
+  - "DSPy: Compiling Declarative LM Calls" — Stanford NLP / NeurIPS 2024
+  - "ALTO: An Efficient Network Orchestrator" — Stanford SING Lab / EuroMLSys 2024
+  - "RAG for Knowledge-Intensive NLP Tasks" — Meta AI / NeurIPS 2020 (8,000+ citations)
+  - "ReAct: Synergizing Reasoning and Acting" — Princeton/Google / ICLR 2023
+
+Tech stack: Python, LangGraph, LlamaIndex, DSPy, Langfuse, Docker, FastAPI
+
+---
+
+PROJECT: doc-agent
+------------------
+Type: Open-source educational project
+Status: Active
+
+Description: A local Document Q&A agent demonstrating how LangChain, LangGraph,
+and LlamaIndex work together with a fully local Ollama LLM backend.
+
+Features:
+  - 100% local inference (no API keys, no data leaves the machine)
+  - Two-model pipeline: nomic-embed-text (embeddings) + llama3.2:1b (generation)
+  - Intelligent query routing (document questions vs. general knowledge)
+  - Docker Compose setup for reproducible deployment
+  - Supports .txt, .md, .pdf document formats
+
+Use cases:
+  - Resume Q&A
+  - Internal documentation search
+  - Local knowledge base for privacy-sensitive data
+
+---
+
+PROJECT: MangóLab Workshop Curriculum
+--------------------------------------
+Type: Community Education
+Status: Planning
+
+Target audience: High school and university students in Puerto Rico
+Topics covered:
+  - Introduction to Machine Learning (no-code → low-code → code)
+  - Building your first RAG pipeline
+  - Prompt engineering fundamentals
+  - AI Ethics and responsible development
+  - Career pathways in AI/ML engineering
+
+Delivery format: In-person workshops + online modules (bilingual: ES/EN)
+Partnership targets: PR Dept. of Education, UPRM, InterAmerican University
+
+================================================================================
+TECHNICAL STACK & STANDARDS
+================================================================================
+
+LLM PROVIDERS
+  Production: Ollama (local), OpenAI GPT-4o (cloud fallback)
+  Fine-tuning: Unsloth + LoRA on Llama 3.x base models
+  Evaluation: LLM-as-judge via GPT-4o, RAGAS metrics
+
+ORCHESTRATION
+  Primary: LangGraph (stateful agent graphs)
+  Secondary: LangChain (chains, tools, prompts)
+  Advanced: DSPy (declarative prompt optimization, AMPLIFY)
+
+RETRIEVAL / RAG
+  Embedding models: nomic-embed-text, text-embedding-3-small (OpenAI)
+  Vector stores: FAISS (local/dev), Qdrant (production)
+  Chunking: RecursiveCharacterTextSplitter, 512 tokens, 64 overlap
+  Retrieval: Hybrid search (dense + BM25 sparse)
+
+INFRASTRUCTURE
+  Containers: Docker + Docker Compose
+  Orchestration: Kubernetes (planned for production scale)
+  CI/CD: GitHub Actions + GitLab CI
+  Observability: Langfuse (LLM traces), MLflow (experiments)
+  IaC: Terraform + Helm
+
+LANGUAGES
+  Primary: Python (FastAPI, LlamaIndex, LangChain, PyTorch)
+  Frontend: React + TypeScript
+  Scripting: Bash, SQL
+  Legacy support: Java, PHP, VB.NET
+
+DATA ENGINEERING
+  Pipelines: Apache Airflow
+  Processing: Pandas, DuckDB, Apache Spark (planned)
+  Storage formats: Parquet, JSON, PostgreSQL + pgvector
+  Streaming: Apache Kafka (planned)
+
+================================================================================
+POLICIES & GUIDELINES
+================================================================================
+
+CODE OF CONDUCT
+  All MangóLab contributors and community members are expected to:
+  - Treat everyone with respect regardless of background or experience level
+  - Give credit for work that inspired or influenced your contributions
+  - Prioritize clarity over cleverness in code and documentation
+  - Welcome questions — there are no "dumb" questions in a learning community
+  - Violations may result in removal from projects and community spaces
+
+OPEN SOURCE POLICY
+  All MangóLab tools are released under the MIT License unless otherwise noted.
+  Research artifacts follow their respective institution's IP guidelines.
+  External collaborators retain rights to their individual contributions.
+
+PRIVACY & DATA POLICY
+  MangóLab does NOT collect user data without explicit consent.
+  All doc-agent deployments run locally — no data is sent to external services.
+  When using cloud LLM APIs (OpenAI, Anthropic), users are responsible for
+  reviewing those providers' data usage policies.
+
+AI ETHICS GUIDELINES
+  - Always disclose when content was AI-generated
+  - Do not use MangóLab tools to generate misleading information
+  - Evaluate model outputs critically — LLMs hallucinate; always verify claims
+  - Prioritize interpretability and explainability in production systems
+  - Consider bias in training data when deploying models in high-stakes contexts
+
+CONTRIBUTION GUIDELINES
+  1. Fork the repository and create a feature branch
+  2. Write tests for new functionality
+  3. Document public APIs and major design decisions
+  4. Submit a pull request with a clear description of changes
+  5. All PRs require at least one review before merging
+  6. Commit messages follow Conventional Commits format:
+     feat: add streaming support to doc-agent
+     fix: resolve empty index bug in load_index_from_storage
+     docs: add deep dive section to README
+
+================================================================================
+RESEARCH INTERESTS & READING LIST
+================================================================================
+
+COMPOUND AI SYSTEMS
+  The modern consensus: state-of-the-art AI results come from compound systems,
+  not monolithic models. A compound AI system combines multiple models, retrievers,
+  tools, and logic components into a coordinated pipeline.
+
+  Key insight from BAIR/Zaharia 2024: "A system that uses an LLM for only part of
+  the computation — e.g., to generate a search query, to grade an answer, or to
+  route between specialists — can outperform a single massive model at a fraction
+  of the cost."
+
+RETRIEVAL-AUGMENTED GENERATION (RAG)
+  The original RAG paper (Lewis et al., Meta AI, NeurIPS 2020) showed that
+  augmenting LLM generation with retrieved passages from a non-parametric memory
+  dramatically improved factuality on knowledge-intensive tasks.
+
+  Modern RAG stack:
+    Query → embed → vector search → top-k chunks → LLM context → answer
+
+  RAGOps (2025) extends this with a full production lifecycle:
+    continuous evaluation, retrieval quality monitoring, pipeline observability.
+
+AGENT REASONING
+  ReAct (Yao, Zhao et al., Princeton/Google, ICLR 2023) established the pattern:
+  alternate between Thought (reasoning) and Action (tool use), observe results,
+  continue. This Reason+Act loop is the foundation of every LLM agent today.
+
+  LangGraph implements this as a stateful graph — each node is a reasoning or
+  action step, edges define control flow, and shared state persists across steps.
+
+MODEL CONTEXT PROTOCOL (MCP)
+  MCP (Anthropic, 2024) is an open standard for connecting AI models to external
+  tools and data sources. It defines:
+    - Resources: data the model can read (files, databases, APIs)
+    - Tools: functions the model can call (search, write, execute)
+    - Prompts: reusable instruction templates
+
+  MCP removes the need to hardcode tool integrations — any MCP-compatible client
+  can work with any MCP-compatible server, enabling a pluggable tool ecosystem.
+
+PARAMETER-EFFICIENT FINE-TUNING
+  Full fine-tuning of a 70B LLM requires 400-600 GB VRAM. LoRA (Hu et al., 2021)
+  solves this by freezing the base model and training only tiny low-rank adapter
+  matrices. Typical adapter files are 10-100 MB vs. full model weights of 140+ GB.
+
+  QLoRA (Dettmers et al., 2023) combines 4-bit quantization with LoRA adapters,
+  enabling 70B fine-tuning on a single 48 GB GPU. Unsloth (2024) further optimizes
+  the LoRA forward/backward pass for 2-5× speed improvement.
+
+================================================================================
+FAQ — COMMON QUESTIONS
+================================================================================
+
+Q: What programming language should I learn first for AI/ML?
+A: Python. It is the dominant language for the entire ML ecosystem — PyTorch,
+   TensorFlow, scikit-learn, LangChain, LlamaIndex, and Hugging Face are all
+   Python-first. Start with Python fundamentals, then move to NumPy and Pandas,
+   then to scikit-learn for classical ML, then to PyTorch for deep learning.
+
+Q: Do I need a GPU to run LLMs locally?
+A: No, but it helps. Small models (1B-3B parameters) run on CPU with 4-8 GB RAM,
+   just slowly (5-30 seconds per response). Models like llama3.2:1b can run on
+   any modern laptop. A GPU with 8+ GB VRAM enables 7B-13B models at fast speeds.
+
+Q: What is the difference between embeddings and generation?
+A: Embedding models (like nomic-embed-text) convert text into vectors of numbers
+   that capture semantic meaning — they are for SEARCH and COMPARISON, not for
+   generating new text. Generation models (like llama3.2:1b) take text as input
+   and produce new text as output. A RAG system uses BOTH: the embedding model
+   to find relevant passages, and the generation model to write the answer.
+
+Q: When should I fine-tune instead of using RAG?
+A: Use RAG when your knowledge changes frequently, when you need citations, or
+   when your documents are proprietary. Use fine-tuning when you need to change
+   the model's behavior or style (not just its knowledge), or when RAG latency
+   is unacceptable. Most production systems use both together.
+
+Q: What makes a good chunk size for RAG?
+A: It depends on your document type. Technical documentation: 512 tokens with
+   64 overlap. Legal/financial documents: 256 tokens (high precision needed).
+   Narrative text: 768-1024 tokens (context matters more). Always validate with
+   a recall@k test on a representative query set.
+
+Q: How do I know if my RAG system is working correctly?
+A: Build an evaluation set of 50-100 question/answer pairs from your documents.
+   Measure retrieval recall@k (did the right chunk appear in the top-k results?)
+   and answer faithfulness (does the answer only use information from the chunks?).
+   Tools: RAGAS, LangSmith, Langfuse, or a simple LLM-as-judge setup.
+
+================================================================================
+CONTACT & COMMUNITY
+================================================================================
+
+Founder: Jorge L. Herrera
+  Email: jherrera3@gmail.com
+  LinkedIn: linkedin.com/in/jorgeLherrera
+
+Community channels: Coming soon (Discord, GitHub org)
+Workshop inquiries: contact via LinkedIn
+Research collaboration: Open to NASA, NSF, and university partnerships
+
+"Building the future of AI in Puerto Rico — from the island that once held
+the largest telescope on Earth." 🌿
+================================================================================
